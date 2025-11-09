@@ -3,7 +3,7 @@ TODO: Add Pictures etc
 * Raspberry Pi 5 CM5 Lite 16GB RAM (CM5016000) `https://www.digikey.com.au/en/products/detail/raspberry-pi/SC1574/25805561`
 * Waveshare CM5 Carrier Board `https://www.waveshare.com/product/raspberry-pi/boards-kits/cm5/cm5-poe-base-a.htm`
 * Crucial P310 M.2 2280 1TB SSD (pick whatever you please here)
-* (Optional) NVME to USB C Adapter for imaging Debian directly to the SSD rather than to a SD card
+* (Optional) NVME to USB C Adapter for imaging Debian directly to the SSD rather than to a SD card `https://www.amazon.com.au/Sabrent-Type-C-Tool-Free-Enclosure-EC-SNVE/dp/B08RVC6F9Y/`
 * Uputronics GPS HAT `https://store.uputronics.com/products/raspberry-pi-gps-rtc-expansion-board`
 * (Optional) Pin to pin jumper cable `https://www.digikey.com.au/en/products/detail/jst-sales-america-inc/AGHGH28K152/6009449`
 # CM5 Assembly
