@@ -77,9 +77,30 @@ Save and exit.
 
 Remove `console=serial0,115200` and save.
 
-# Install Required Packages
-`sudo apt install gpsd gpsd-tools gpsd-clients pps-tools chrony setserial i2c-tools ser2net`
+## Disable additional services
+Note that removing `alsa-utils` and other packages which may not seem immediately relevant, are `depends` for other core utilities like `raspi-config`. It is easier to simply disable the offending services so that `systemd` does not load them on boot.
 
+```
+sudo systemctl disable --now alsa-restore.service
+sudo systemctl disable --now alsa-state.service
+sudo systemctl disable --now alsa-utils.service
+sudo systemctl disable --now apt-daily-upgrade.timer
+sudo systemctl disable --now apt-daily.timer
+sudo systemctl mask apt-daily-upgrade.service
+sudo systemctl mask apt-daily.service
+sudo systemctl disable --now avahi-daemon.service
+sudo systemctl disable --now bluetooth.service
+sudo systemctl disable --now bthelper@.service
+sudo systemctl disable --now triggerhappy.service
+sudo systemctl disable --now rpi-display-backlight.service
+sudo systemctl disable --now wpa_supplicant.service
+sudo systemctl disable --now x11-common.service
+```
+
+Once you have done the above, reboot. When you are back online, have a look with `htop` or equivalent to see what processes are currently running. You should not see many, and those that are running should appear somewhat relevant for the normal functioning of a system.
+
+# Install Required Packages
+`sudo apt install gpsd gpsd-tools gpsd-clients pps-tools chrony linuxptp setserial i2c-tools ser2net`
 
 # Update `config.txt`
 Once you have booted in, and are up to date, you can modify your config.txt file. You can copy/paste mine, or you can modify your existing one.
@@ -165,4 +186,4 @@ init_uart_baud=460800
 #Disable NIC EEE
 dtparam=eee=off
 ```
-Once you have changed your config.txt file, save it with `Ctrl + o` and `Ctrl + x` to quit. `sudo reboot` to restart.  
+Once you have changed your config.txt file, save and reboot.  
