@@ -5,6 +5,82 @@ Otherwise, use an SSD of your choice. Install it in a NVME Enclosure so that you
 
 Once you are set up, log into your server and run `sudo apt update` and `sudo apt upgrade` to make sure you are running the most contemporary versions of everything. We will get to different kernel and firmware versions later on once we have confirmed that the hardware is working correctly.
 
+You will need to remove some packages, and install some others. The main Trixie repo does not contain contemporary packages for chrony or linuxptp, so I have added both the backports and testing repos. Follow these steps to do the same for yourself:
+
+## Add `backports` and `testing` repos
+Do not forget to run a `sudo apt update` once you have done the following. Do not forget to pin the `testing` repo (see below) so that you do not bork your system.
+### Backports
+`sudo nano /etc/apt/sources.list.d/debian-backports.sources`
+
+Add the following, save and exit:
+```
+Types: deb deb-src
+URIs: http://deb.debian.org/debian
+Suites: trixie-backports
+Components: main
+Enabled: yes
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+```
+
+### Testing
+`sudo nano /etc/apt/sources.list.d/debian-testing.sources`
+
+Add the following, save and exit:
+```
+Types: deb deb-src
+URIs: http://deb.debian.org/debian
+Suites: forky
+Components: main
+Enabled: yes
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+```
+
+### Pin `testing` repo
+`sudo nano /etc/apt/preferences.d/50testing`
+
+Add the following, save and exit:
+```
+Package: *
+Pin: release o=Debian,a=testing,n=forky
+Pin-Priority: 1
+```
+
+# Remove Conflicting Services
+## Remove Fake HW Clock
+```
+sudo apt remove fake-hwclock
+sudo update-rc.d -f fake-hwclock remove
+sudo systemctl disable fake-hwclock
+```
+
+Then run `sudo nano /lib/udev/hwclock-set`
+
+Be sure to comment out:
+```
+#if [ -e /run/systemd/system ] ; then
+# exit 0
+#fi
+#/sbin/hwclock --rtc=$dev --systz
+```
+Save and exit.
+
+## Disable systemd-timesyncd
+`sudo systemctl disable --now systemd-timesyncd`
+
+## Disable Serial TTY on UART0
+`sudo systemctl disable --now serial-getty@ttyAMA0.service`
+
+`sudo systemctl disable --now hciuart`
+
+## Disable Kernel Serial TTY on UART0
+`sudo nano /boot/firmware/cmdline.txt`
+
+Remove `console=serial0,115200` and save.
+
+# Install Required Packages
+`sudo apt install gpsd gpsd-tools gpsd-clients pps-tools chrony setserial i2c-tools ser2net`
+
+
 # Update `config.txt`
 Once you have booted in, and are up to date, you can modify your config.txt file. You can copy/paste mine, or you can modify your existing one.
 
